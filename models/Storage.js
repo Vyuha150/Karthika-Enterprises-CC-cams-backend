@@ -19,6 +19,11 @@ const storageSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    category: {
+      type: String,
+      default: "HDDs",
+      trim: true,
+    },
     price: {
       type: Number,
       required: true,

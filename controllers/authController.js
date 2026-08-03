@@ -47,6 +47,13 @@ exports.register = async (req, res) => {
   try {
     const { fullName, email, phone, password } = req.body;
 
+    if (!password || password.length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 8 characters",
+      });
+    }
+
     // Check if user already exists
     const userExists = await User.findOne({ email });
 
@@ -93,7 +100,7 @@ exports.login = async (req, res) => {
     // Check for user (include password)
     const user = await User.findOne({ email }).select("+password");
 
-    if (!user) {
+    if (!user || !user.password) {
       return res.status(401).json({
         success: false,
         message: "Invalid credentials",
@@ -138,6 +145,38 @@ exports.getMe = async (req, res) => {
     });
   } catch (error) {
     res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// @desc    Google OAuth callback
+// @route   GET /api/auth/google/callback
+// @access  Public
+exports.googleCallback = async (req, res) => {
+  try {
+    if (!req.user) {
+      return res.redirect(`${process.env.CLIENT_URL}/signin?error=google`);
+    }
+
+    const token = generateToken(req.user._id);
+
+    const options = {
+      expires: new Date(
+        Date.now() + 30 * 24 * 60 * 60 * 1000 // 30 days
+      ),
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      domain: process.env.COOKIE_DOMAIN || undefined,
+    };
+
+    res
+      .cookie("token", token, options)
+      .redirect(`${process.env.CLIENT_URL}/?auth=google`);
+  } catch (error) {
+    res.status(500).json({
       success: false,
       message: error.message,
     });

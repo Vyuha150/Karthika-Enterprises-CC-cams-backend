@@ -20,14 +20,20 @@ const userSchema = new mongoose.Schema({
   },
   phone: {
     type: String,
-    required: [true, "Please provide a phone number"],
     trim: true,
+    default: "",
   },
   password: {
     type: String,
-    required: [true, "Please provide a password"],
     minlength: 8,
     select: false, // Don't include password in queries by default
+    // Optional: Google-authenticated users have no password
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true,
+    select: false,
   },
   role: {
     type: String,

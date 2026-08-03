@@ -38,6 +38,11 @@ const cableSchema = new mongoose.Schema(
       required: [true, "Please add a brand name"],
       trim: true,
     },
+    category: {
+      type: String,
+      default: "Ethernet Cables",
+      trim: true,
+    },
     specifications: {
       length: String,
       conductor: String,
