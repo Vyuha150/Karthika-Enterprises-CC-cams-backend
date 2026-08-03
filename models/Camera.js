@@ -70,6 +70,11 @@ const cameraSchema = new mongoose.Schema(
       required: [true, "Please add a brand name"],
       trim: true,
     },
+    category: {
+      type: String,
+      default: "Network Cameras",
+      trim: true,
+    },
     pdfUrl: {
       type: String,
       default: "",

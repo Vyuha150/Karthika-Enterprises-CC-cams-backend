@@ -7,6 +7,7 @@ const morgan = require("morgan");
 const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 const path = require("path");
+const passport = require("./config/passport");
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use(morgan("dev")); // Logging
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser()); // Parse cookies
+app.use(passport.initialize()); // Google OAuth
 
 // Serve static files from uploads directory
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -75,6 +77,7 @@ const installationRequestRoutes = require("./routes/installationRequests");
 const quoteRequestRoutes = require("./routes/quoteRequests");
 const uploadRoutes = require("./routes/upload");
 const downloadRoutes = require("./routes/downloadRoutes");
+const orderRoutes = require("./routes/orders");
 
 // Use routes here
 app.use("/api/auth", authRoutes);
@@ -90,6 +93,7 @@ app.use("/api/installation-requests", installationRequestRoutes);
 app.use("/api/quote-requests", quoteRequestRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/downloads", downloadRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

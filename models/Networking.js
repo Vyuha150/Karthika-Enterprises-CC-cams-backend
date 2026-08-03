@@ -64,6 +64,11 @@ const networkingSchema = new mongoose.Schema(
       required: [true, "Please add a brand name"],
       trim: true,
     },
+    category: {
+      type: String,
+      default: "PoE Switch",
+      trim: true,
+    },
     pdfUrl: {
       type: String,
       default: "",
